@@ -1,0 +1,195 @@
+export default function DigiKartPlus() {
+  const products = [
+    {
+      name: "Wireless Headphones",
+      price: "₹1,999",
+      image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      name: "Smart Watch",
+      price: "₹2,499",
+      image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      name: "Gaming Mouse",
+      price: "₹999",
+      image: "https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=1200&auto=format&fit=crop",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <h1 className="text-3xl font-bold tracking-tight">
+            DigiKart <span className="text-blue-600">Plus</span>
+          </h1>
+
+          <nav className="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#home" className="hover:text-blue-600">Home</a>
+            <a href="#products" className="hover:text-blue-600">Products</a>
+            <a href="#offers" className="hover:text-blue-600">Offers</a>
+            <a href="#contact" className="hover:text-blue-600">Contact</a>
+          </nav>
+
+          <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl shadow">
+            Shop Now
+          </button>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section
+        id="home"
+        className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center"
+      >
+        <div>
+          <p className="text-blue-600 font-semibold uppercase tracking-widest mb-4">
+            Trending E-Commerce Store
+          </p>
+
+          <h2 className="text-5xl font-extrabold leading-tight mb-6">
+            Upgrade Your Shopping Experience
+          </h2>
+
+          <p className="text-gray-600 text-lg mb-8">
+            DigiKart Plus helps you discover the latest gadgets, electronics,
+            fashion, and accessories at unbeatable prices.
+          </p>
+
+          <div className="flex gap-4">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl text-lg font-semibold shadow-lg">
+              Explore Products
+            </button>
+
+            <button className="border border-gray-300 px-6 py-3 rounded-2xl text-lg font-semibold hover:bg-gray-100">
+              View Deals
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1400&auto=format&fit=crop"
+            alt="Ecommerce"
+            className="rounded-3xl shadow-2xl w-full object-cover"
+          />
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+          <div className="p-8 rounded-3xl bg-gray-100 shadow-sm">
+            <h3 className="text-2xl font-bold mb-3">Fast Delivery</h3>
+            <p className="text-gray-600">
+              Get your products delivered quickly and safely across India.
+            </p>
+          </div>
+
+          <div className="p-8 rounded-3xl bg-gray-100 shadow-sm">
+            <h3 className="text-2xl font-bold mb-3">Secure Payments</h3>
+            <p className="text-gray-600">
+              100% safe and secure payment methods with trusted gateways.
+            </p>
+          </div>
+
+          <div className="p-8 rounded-3xl bg-gray-100 shadow-sm">
+            <h3 className="text-2xl font-bold mb-3">Best Deals</h3>
+            <p className="text-gray-600">
+              Daily discounts and exclusive offers on premium products.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="max-w-7xl mx-auto px-6 py-20">
+        <div className="text-center mb-14">
+          <h2 className="text-4xl font-extrabold mb-4">Featured Products</h2>
+          <p className="text-gray-600 text-lg">
+            Discover our most popular products loved by customers.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-10">
+          {products.map((product, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300"
+            >
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-64 w-full object-cover"
+              />
+
+              <div className="p-6">
+                <h3 className="text-2xl font-bold mb-2">{product.name}</h3>
+                <p className="text-blue-600 text-xl font-semibold mb-4">
+                  {product.price}
+                </p>
+
+                <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-semibold">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Offer Banner */}
+      <section id="offers" className="bg-blue-600 text-white py-20">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h2 className="text-5xl font-extrabold mb-6">
+            Mega Sale Up To 50% OFF
+          </h2>
+
+          <p className="text-xl mb-8 text-blue-100">
+            Shop the latest products at exciting discounts for a limited time.
+          </p>
+
+          <button className="bg-white text-blue-600 px-8 py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-gray-100">
+            Start Shopping
+          </button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="contact" className="bg-gray-900 text-gray-300 py-12 mt-10">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+          <div>
+            <h3 className="text-3xl font-bold text-white mb-4">
+              DigiKart Plus
+            </h3>
+            <p>
+              Your trusted online shopping destination for electronics,
+              gadgets, fashion, and more.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-xl font-semibold text-white mb-4">Quick Links</h4>
+            <ul className="space-y-2">
+              <li><a href="#home" className="hover:text-white">Home</a></li>
+              <li><a href="#products" className="hover:text-white">Products</a></li>
+              <li><a href="#offers" className="hover:text-white">Offers</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xl font-semibold text-white mb-4">Contact</h4>
+            <p>Email: support@digikartplus.com</p>
+            <p>Phone: +91 98765 43210</p>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-500">
+          © 2026 DigiKart Plus. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
